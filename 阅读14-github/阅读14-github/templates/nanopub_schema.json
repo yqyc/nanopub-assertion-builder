@@ -1,0 +1,34 @@
+{
+  "$comment": "raw_nanopubs.json 输入模板 + result.json 输出结构说明",
+  "input_raw_nanopubs": {
+    "nanopubs": [
+      {
+        "assertion": {
+          "subject": "具名主体（禁代词）",
+          "predicate": "REL:PROPOSES | REL:USES | REL:OUTPERFORMS | REL:ACHIEVES | ...（受控词表）",
+          "object": "客体（指标/组件/任务，含数值时写全）",
+          "text": "20-300 字符、单句、单一关系的断言陈述"
+        },
+        "qualifiers": { "task": "…", "dataset": "…", "metric": "…", "value": "…", "condition": "…", "compared_to": "…", "section": "…" },
+        "evidence": [
+          { "sid": "d1-p012", "page": 3, "quote": "逐字原文句，≤400 字符，须同时含主体与客体关键词", "type": "direct | indirect" }
+        ],
+        "confidence": { "level": "high | medium | low", "basis": "为何是这个置信度（原文直接陈述/需推断/跨图表）" }
+      }
+    ],
+    "status": "success | partial | failed | stuck",
+    "unreported": [{ "item": "作者单位", "reason": "元数据缺失" }],
+    "uncertain_items": [],
+    "conflicts": [],
+    "changes": [{ "step": "split", "change": "复合句拆分；新增关系 REL:FOO 及定义" }],
+    "limits": ["partial/failed 必填"]
+  },
+  "output_result_keys": [
+    "case_id", "status", "nanopubs[]", "provenance", "verification",
+    "violations[]", "unreported[]", "uncertain_items[]", "conflicts[]", "changes[]", "limits", "validation_errors"
+  ],
+  "output_jsonld": {
+    "@context": "固定（@vocab = https://w3id.org/np/ontology#）",
+    "nanopubs": ["np_id / assertion{id,subject,predicate,object,text} / evidence[{id,sid,page,quote,type}] / provenance{title,authors,year,source_pdf} / confidence{level,basis} / qualifiers"]
+  }
+}
